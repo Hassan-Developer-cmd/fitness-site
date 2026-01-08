@@ -1,0 +1,475 @@
+/* Transformation Slider */
+.before-after-container {
+    width: 350px; height: 450px;
+    margin: 50px auto; position: relative;
+    border-radius: 15px; overflow: hidden;
+    border: 2px solid var(--primary);
+}
+.ba-img {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    transition: 0.6s ease;
+}
+.before { z-index: 2; }
+.ba-card:hover .before { opacity: 0; }
+.ba-label {
+    position: absolute; bottom: 10px; width: 100%;
+    background: rgba(0,0,0,0.7); color: var(--primary);
+    font-size: 0.8rem; padding: 5px; z-index: 3;
+}
+
+/* BMI Styling */
+.bmi-section { padding: 80px 10%; background: #111; border-radius: 50px 50px 0 0; }
+.bmi-box { max-width: 500px; margin: 0 auto; }
+.bmi-inputs { display: flex; gap: 10px; margin: 20px 0; }
+.bmi-inputs input { width: 50%; padding: 15px; background: #222; border: 1px solid #444; color: white; }
+#bmi-result { font-weight: 900; color: var(--primary); font-size: 1.5rem; }
+
+
+
+
+
+.chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+}
+
+.chat-window {
+    width: 300px;
+    height: 400px;
+    background: #1a1a1a;
+    border: 2px solid #ccff00;
+    border-radius: 15px;
+    flex-direction: column;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: #ccff00;
+    color: black;
+    padding: 10px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-btn {
+    width: 60px;
+    height: 60px;
+    background: #ccff00;
+    border-radius: 50%;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.5);
+}
+
+
+
+/* --- CHATBOX FOOTER & INPUT DESIGN --- */
+.chat-footer {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05); /* Glassy look */
+    border-top: 1px solid rgba(204, 255, 0, 0.2);
+    gap: 8px;
+}
+
+.chat-footer input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+    padding: 12px 15px;
+    border-radius: 25px; /* Rounded pill shape */
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Input par focus karne se glow aayega */
+.chat-footer input:focus {
+    border-color: #ccff00;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.2);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Send Button - Premium Round Icon Style */
+.chat-footer button {
+    background: #ccff00;
+    color: black;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(204, 255, 0, 0.3);
+}
+
+/* Button Hover Effect */
+.chat-footer button:hover {
+    transform: scale(1.1) rotate(-10deg);
+    background: #ffffff; /* Hover par white ho jayega */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* User Message Bubble (Piyara wala) */
+.user-msg {
+    background: linear-gradient(135deg, #ccff00, #99cc00) !important;
+    color: black !important;
+    padding: 10px 15px;
+    border-radius: 18px 18px 2px 18px; /* Professional chat bubble shape */
+    align-self: flex-end;
+    margin-bottom: 10px;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Bot Message Bubble */
+.bot-msg {
+    background: #222 !important;
+    color: #eee !important;
+    padding: 10px 15px;
+    border-radius: 18px 18px 18px 2px;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    border: 1px solid #333;
+}
+.bot-msg { background: #333; color: white; padding: 8px; border-radius: 5px; margin-bottom: 10px; align-self: flex-start; }
+
+
+
+.chat-header { background: var(--primary); color: black; padding: 10px; font-weight: 900; }
+.chat-content { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.bot-msg { background: #333; padding: 8px 12px; border-radius: 10px; align-self: flex-start; font-size: 0.9rem; }
+.user-msg { background: var(--primary); color: black; padding: 8px 12px; border-radius: 10px; align-self: flex-end; font-size: 0.9rem; }
+.chat-toggle { width: 60px; height: 60px; border-radius: 50%; background: var(--primary); border: none; font-size: 25px; cursor: pointer; box-shadow: 0 0 20px var(--primary); }
+.chat-input-area { display: flex; border-top: 1px solid #333; }
+.chat-input-area input { flex: 1; padding: 10px; background: #000; color: white; border: none; }
+.chat-input-area button { background: var(--primary); border: none; padding: 10px; cursor: pointer; }
+
+
+
+
+
+
+:root {
+    --primary: #ccff00; /* Neon Green */
+    --bg: #0a0a0a;
+    --card: #151515;
+    --text: #ffffff;
+}
+
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    align-items: center;
+    background: rgba(0,0,0,0.9);
+}
+
+.logo { font-size: 28px; font-weight: 900; }
+.logo span { color: var(--primary); }
+
+.nav-links { display: flex; list-style: none; align-items: center; }
+.nav-links li { margin-left: 30px; }
+.nav-links a { text-decoration: none; color: white; font-weight: bold; }
+.btn-nav { background: var(--primary); color: black !important; padding: 10px 20px; border-radius: 5px; }
+
+/* Hero Section */
+.hero {
+    display: flex;
+    height: 90vh;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+}
+
+.hero-content h1 { font-size: 4.5rem; line-height: 1; margin: 20px 0; }
+.highlight { color: var(--primary); }
+
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Isse particles text aur pic ke peeche chale jayenge */
+    background: #0a0a0a; /* Dark background */
+}
+
+/* --- DYNAMIC BACKGROUND ANIMATION --- */
+
+body {
+    background: #0a0a0a; /* Base Black */
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background ke peeche move hone wale glow spots */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    filter: blur(120px);
+    z-index: -1; /* Text ke peeche rahega */
+    opacity: 0.15; /* Halka rakha hai taake text nazar aaye */
+    border-radius: 50%;
+}
+
+/* Pehla Glow Spot (Neon Green) */
+body::before {
+    background: #ccff00;
+    top: -100px;
+    left: -100px;
+    animation: moveGlow1 15s infinite alternate ease-in-out;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 100; /* Ye sab ke upar halki si lines layega */
+}
+
+
+/* Glow Movement Animations */
+@keyframes moveGlow1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(400px, 300px) scale(1.5); }
+}
+
+@keyframes moveGlow2 {
+    0% { transform: translate(0, 0) scale(1.2); }
+    100% { transform: translate(-400px, -300px) scale(1); }
+}
+
+/* Navbar ko transparent rakhna zaruri hai */
+.navbar {
+    background: rgba(10, 10, 10, 0.5) !important;
+    backdrop-filter: blur(15px);
+}
+
+/* --- HASSAN PIC ANIMATION CODE --- */
+
+.profile-pic {
+    width: 400px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #ccff00; /* Neon Green Border */
+    
+    /* Pehli Entrance Animation */
+    animation: 
+        entrance 1.5s ease-out forwards, 
+        floating 3s ease-in-out infinite alternate;
+    
+    /* Neon Glow Effect */
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+/* 1. Entrance: Pic niche se rotate hokar upar aayegi */
+@keyframes entrance {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) rotate(-5deg);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+        filter: blur(0);
+    }
+}
+
+/* 2. Floating: Pic halki halki upar niche move hogi */
+@keyframes floating {
+    0% {
+        transform: translateY(0px);
+        box-shadow: 0 5px 15px rgba(204, 255, 0, 0.3);
+    }
+    100% {
+        transform: translateY(-20px);
+        box-shadow: 0 25px 40px rgba(204, 255, 0, 0.6); /* Glow barh jayega upar jate waqt */
+    }
+}
+
+/* 3. Hover Effect: Jab mouse pic par le jayein */
+.profile-pic:hover {
+    transform: scale(1.05) rotate(2deg) !important;
+    filter: brightness(1.2);
+    border-color: #ffffff; /* Border white ho jayega */
+    box-shadow: 0 0 50px #ccff00; /* Heavy neon glow */
+}
+
+/* Container for Extra Pop */
+.hero-image {
+    perspective: 1000px; /* 3D depth ke liye */
+}
+.btn-main {
+    display: block;
+    width: fit-content;
+    padding: 15px 40px;
+    background: var(--primary);
+    color: black;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Auth Pages (Login/Signup) */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.auth-card {
+    background: var(--card);
+    padding: 50px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+}
+
+.auth-card a { color: var(--primary); text-decoration: none; }
+
+/* Animations */
+.slide-up { animation: slideUp 0.8s ease; }
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- SERVICES SECTION --- */
+.services-section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section-header h2 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.section-header .line {
+    width: 100px;
+    height: 5px;
+    background: var(--primary);
+    margin: 0 auto 50px;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Card Style */
+.service-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: left;
+}
+
+.service-card .icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-weight: 900;
+}
+
+.service-card p {
+    color: #bbb;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card-list {
+    list-style: none;
+    color: #eee;
+    font-weight: bold;
+}
+
+.card-list li::before {
+    content: "✓ ";
+    color: var(--primary);
+}
+
+/* Hover & Active Effects */
+.service-card:hover, .service-card.active {
+    background: rgba(204, 255, 0, 0.1);
+    border-color: var(--primary);
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(204, 255, 0, 0.2);
+}
+
+.service-card.active {
+    border-width: 2px;
+}
